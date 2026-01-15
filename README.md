@@ -7,7 +7,7 @@ Real-time IoT monitoring system untuk sensor suhu dan kelembapan menggunakan MQT
 ## Overview
 
 Project ini adalah sistem monitoring IoT yang mengintegrasikan:
-- **MQTT Broker** (Mosquitto) - Message broker untuk komunikasi sensor
+- **MQTT Broker** (EMQX) - Message broker untuk komunikasi sensor
 - **QuestDB** - Time-series database untuk penyimpanan data
 - **Grafana** - Dashboard visualisasi real-time
 - **Python Bridge** - Menghubungkan MQTT ke QuestDB
@@ -54,7 +54,7 @@ ESP32/Sensor → MQTT Broker → Python Bridge → QuestDB → Grafana Dashboard
 
 ## Components
 
-### 1. MQTT Broker (Mosquitto)
+### 1. MQTT Broker (EMQX)
 - **Port**: 1883
 - **Topic**: `sensor/dht22`
 - Menerima data dari sensor dalam format JSON
@@ -171,7 +171,7 @@ Untuk production:
 ## Tech Stack
 
 - **Python 3.x**
-- **MQTT** (Mosquitto)
+- **MQTT** (EMQX)
 - **QuestDB** (Time-series database)
 - **Grafana** (Visualization)
 - **Docker** & **Docker Compose**
@@ -192,7 +192,7 @@ Dibuat dengan untuk monitoring IoT
 
 - QuestDB Team
 - Grafana Labs
-- Eclipse Mosquitto
+- Eclipse EMQX
 - Python Community
 
 ---
