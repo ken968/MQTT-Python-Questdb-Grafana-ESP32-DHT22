@@ -1,0 +1,11 @@
+# MQTT Client Library
+paho-mqtt==1.6.1
+
+# HTTP Requests
+requests==2.31.0
+
+# Optional: Database connectivity (jika butuh psycopg2)
+# psycopg2-binary==2.9.9
+
+# Optional: Environment variables
+# python-dotenv==1.0.0

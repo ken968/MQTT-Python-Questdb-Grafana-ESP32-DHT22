@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  # MQTT Broker
+  mqtt:
+    image: eclipse-mosquitto:latest
+    container_name: mqttx-web
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    restart: unless-stopped
+    networks:
+      - iot-network
+
+  # QuestDB - Time Series Database
+  questdb:
+    image: questdb/questdb:latest
+    container_name: questdb
+    ports:
+      - "9000:9000"   # Web Console
+      - "8812:8812"   # PostgreSQL Wire Protocol
+      - "9009:9009"   # InfluxDB Line Protocol
+    volumes:
+      - questdb_data:/var/lib/questdb
+    environment:
+      - QDB_PG_USER=admin
+      - QDB_PG_PASSWORD=quest
+    restart: unless-stopped
+    networks:
+      - iot-network
+
+  # Grafana - Visualization Dashboard
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_INSTALL_PLUGINS=questdb-questdb-datasource
+    restart: unless-stopped
+    networks:
+      - iot-network
+    depends_on:
+      - questdb
+
+networks:
+  iot-network:
+    driver: bridge
+
+volumes:
+  questdb_data:
+  grafana_data:
