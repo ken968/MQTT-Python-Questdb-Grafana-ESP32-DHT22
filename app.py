@@ -19,7 +19,6 @@ import json
 import time
 import random
 
-# Konfigurasi
 MQTT_BROKER = "localhost"
 MQTT_TOPIC = "sensor/dht22"
 QUESTDB_URL = "http://localhost:9000/exec"
@@ -107,7 +106,7 @@ try:
         else:
             print(f"[{counter}] ✗ Gagal publish data")
         
-        time.sleep(5)  # Kirim tiap 5 detik
+        time.sleep(5)
         
 except KeyboardInterrupt:
     print("\n\n" + "=" * 50)
